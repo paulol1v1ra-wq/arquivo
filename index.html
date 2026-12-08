@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://*.sharepoint.com https://www.googleapis.com https://oauth2.googleapis.com https://*.googleusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Arquivo</title>
+<meta name="theme-color" content="#0B3C5D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Arquivo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<noscript><p class="notice">Esta app precisa de JavaScript.</p></noscript>
+
+<!-- Ecrã de entrada -->
+<section id="login" class="screen" hidden>
+  <div class="login-card">
+    <img class="logo" src="icons/icon-192.png" alt="">
+    <h1>Arquivo</h1>
+    <p class="lead">Documentos de trabalho e pessoais, em qualquer lugar.</p>
+    <p id="loginMsg" class="msg" hidden></p>
+    <button id="btnLogin" class="primary" type="button">Entrar</button>
+    <p class="fine">O início de sessão é feito na Microsoft (conta da EPN) e na Google, com a verificação em dois passos de cada conta. A app não guarda palavras-passe nem cópias dos documentos, e fecha a sessão sozinha quando não é usada.</p>
+  </div>
+</section>
+
+<!-- App -->
+<header id="top" class="top" hidden>
+  <div class="brand"><img src="icons/icon-192.png" alt=""><span>Arquivo</span><span id="demoTag" class="demo-tag" hidden>Demonstração</span></div>
+  <button id="btnMenu" class="avatar" type="button" aria-label="Conta e opções">··</button>
+</header>
+
+<main id="main" hidden>
+  <div id="iosHint" class="ios-hint" hidden>
+    <span>Para instalar no iPhone: toque em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.</span>
+    <button id="iosHintClose" type="button" aria-label="Fechar">×</button>
+  </div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+    <input id="q" type="search" placeholder="Procurar em todos os documentos" autocomplete="off" enterkeyhint="search">
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" data-tab="ms" type="button" role="tab"><span class="tl"></span><small></small></button>
+    <button class="tab" data-tab="g" type="button" role="tab"><span class="tl"></span><small></small></button>
+  </nav>
+  <div id="crumbs" class="crumbs"></div>
+  <div id="list" class="list"></div>
+</main>
+
+<button id="fab" class="fab" type="button" aria-label="Adicionar documentos" hidden>+</button>
+
+<!-- Folhas de opções -->
+<div id="addSheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <div class="sheet-title">Adicionar a <b id="destName"></b></div>
+    <button type="button" data-act="files">Carregar ficheiros</button>
+    <button type="button" data-act="camera" class="mobile-only">Tirar fotografia</button>
+    <button type="button" data-act="folder" class="desktop-only">Carregar uma pasta inteira</button>
+    <button type="button" data-act="mkdir">Nova pasta</button>
+    <button type="button" data-act="close" class="cancel">Cancelar</button>
+  </div>
+</div>
+
+<div id="itemSheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <div class="sheet-title" id="itemName"></div>
+    <button type="button" data-act="open">Abrir</button>
+    <button type="button" data-act="download">Descarregar</button>
+    <button type="button" data-act="close" class="cancel">Cancelar</button>
+  </div>
+</div>
+
+<div id="menuSheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <div class="accounts" id="accounts"></div>
+    <button type="button" data-act="refresh">Actualizar</button>
+    <button type="button" data-act="install">Como instalar no iPhone e no computador</button>
+    <button type="button" data-act="logout" class="danger">Sair</button>
+    <button type="button" data-act="close" class="cancel">Fechar</button>
+  </div>
+</div>
+
+<div id="installSheet" class="sheet" hidden>
+  <div class="sheet-card prose">
+    <h3>iPhone ou iPad</h3>
+    <p>Abra este endereço no <b>Safari</b>, toque em <b>Partilhar</b> (o quadrado com a seta) e escolha <b>Adicionar ao ecrã principal</b>. A app fica com o ícone <b>Arquivo</b>.</p>
+    <h3>Computador</h3>
+    <p>No Edge ou no Chrome, abra o menu (⋯) e escolha <b>Apps › Instalar este site como uma app</b>. Também pode simplesmente guardar o endereço nos favoritos.</p>
+    <p>Para acrescentar documentos no computador, largue os ficheiros ou pastas em cima da lista, ou use o botão <b>+</b>.</p>
+    <button type="button" data-act="close" class="cancel">Fechar</button>
+  </div>
+</div>
+
+<div id="uploads" class="uploads" hidden></div>
+<div id="drop" class="drop" hidden><div>Largue aqui para guardar em<br><b id="dropDest"></b></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<input id="pickFiles" type="file" multiple hidden>
+<input id="pickCamera" type="file" accept="image/*" capture="environment" hidden>
+<input id="pickFolder" type="file" webkitdirectory multiple hidden>
+</body>
+</html>
