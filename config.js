@@ -3,7 +3,7 @@
 // qual é a app que pede o início de sessão. Não são palavras-passe nem chaves secretas.
 window.ARQUIVO_CONFIG = {
   microsoft: {
-    clientId: 'COLOCAR_ID_DA_APP_MICROSOFT',
+    clientId: '6dd31b73-89c1-482c-862d-d0afc018310a',
     tenant: 'a064aa41-8abd-46a7-b5ee-244142d2de93',
     root: 'Arquivo Digital',
     label: 'Trabalho',
