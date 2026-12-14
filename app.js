@@ -683,7 +683,7 @@
     const qs = u.searchParams;
     const hs = new URLSearchParams(u.hash.replace(/^#/, ''));
     const got = qs.has('code') || qs.has('error') || hs.has('access_token') || hs.has('error');
-    if (!got) return;
+    if (!got) return false;
     try { history.replaceState(null, '', APP_URL); } catch (e) { /* ignorar */ }
     let pend = null;
     try { pend = JSON.parse(SS.getItem('arq.pending') || 'null'); } catch (e) { pend = null; }
@@ -695,7 +695,7 @@
     if (err) {
       chainFail(pend.p);
       setErr(pend.p, friendlyAuthError(pend.p, err, qs.get('error_description') || hs.get('error_description') || ''));
-      return;
+      return true;
     }
     try {
       if (pend.p === 'ms') {
@@ -718,6 +718,7 @@
       chainFail(pend.p);
       setErr(pend.p, friendlyAuthError(pend.p, 'token', errText(e)));
     }
+    return true;
   }
 
   // ------------------------------------------------------------------ folhas, conta e menu
@@ -1080,8 +1081,16 @@
       msg = 'Por segurança, a sessão foi fechada após ' + LOCK_MIN + ' minutos sem utilização.';
     }
     if (!DEMO) {
-      try { await handleRedirect(); } catch (e) { msg = errText(e); }
-      if (continueChain()) return;
+      let returned = false;
+      try { returned = await handleRedirect(); } catch (e) { returned = true; msg = errText(e); }
+      if (returned) {
+        if (continueChain()) return;
+      } else {
+        // Abriu a app sem vir da Microsoft/Google (ex.: «Voltar» a meio do início de sessão):
+        // abandona a sequência, para não reabrir sozinha a página de início de sessão.
+        SS.removeItem('arq.chain');
+        SS.removeItem('arq.pending');
+      }
     }
     restoreView();
     const en = enabled();
