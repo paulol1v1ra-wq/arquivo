@@ -4,13 +4,13 @@
 window.ARQUIVO_CONFIG = {
   microsoft: {
     clientId: 'COLOCAR_ID_DA_APP_MICROSOFT',
-    tenant: 'COLOCAR_ID_DO_INQUILINO',
+    tenant: 'a064aa41-8abd-46a7-b5ee-244142d2de93',
     root: 'Arquivo Digital',
     label: 'Trabalho',
     service: 'OneDrive'
   },
   google: {
-    clientId: 'COLOCAR_ID_DO_CLIENTE_GOOGLE',
+    clientId: '707022312085-g0t6imq0dlsdl24ffeodhfb4tdanditi.apps.googleusercontent.com',
     root: 'Arquivo Pessoal',
     label: 'Pessoal',
     service: 'Google Drive'
